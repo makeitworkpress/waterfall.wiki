@@ -107,7 +107,9 @@ $waterfall->config->add( 'options', [
                         ]
                     ]
                 ]
-             ]  
+            ]
+        ] 
+    ] 
 ] );
 ```
 
