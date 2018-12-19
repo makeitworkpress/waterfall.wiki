@@ -17,6 +17,7 @@ The Waterfall theme has extensive settings in the customizer screen which allow 
 ## Creating Content
 The Waterfall theme adds additional options for each type of content. Find more information on Creating Content on the [Creating Content Wiki Page](https://github.com/makeitworkpress/waterfall/wiki/Creating-Content).
 
+
 ## Extending Waterfall
 Find more information on extending the Waterfall theme within the [Filter and Action Hooks Wiki](https://github.com/makeitworkpress/waterfall/wiki/Filter-and-Action-Hooks) reference. Waterfall plays nicely together with the Elementor Page Builder Plugin and has hooks available to register new Elementor Widgets. 
 
