@@ -11,6 +11,7 @@ For each custom post type that has editable content, Waterfall Automatically add
 ..* Disable Sidebar: disables the sidebar in this post or page
 ..* Disable Related Section: disables the related posts in this post or page
 ..* Disable Content Footer: disables the section with comments and author information
+
 * Page Title Options
 ..* Subtitle Page Header: Adds an optional subtitle, displayed under the title
 ..* Button Page Header: Adds a custom button with a link, displayed under the title and subtitle
