@@ -14,7 +14,7 @@ $waterfall->config->add( string $key, array $configurations );
 ```
 
 The add method supports the following keys to add custom content:
-| Key| Description | 
+| Key | Description | 
 | ---- | ----------- | 
 | ``'elementor'`` | Accepts an array with Custom Elementor Widget Class names. |
 | ``'enqueue'`` | Accepts an array with custom scripts or styles. |
