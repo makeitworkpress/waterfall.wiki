@@ -4,7 +4,9 @@ https://www.yourdomain.com/wp-admin/options.php?page=waterfall_options
 Obviously, swap yourdomain.com for the domain you are using.
 
 ## Available Options
+In the options screen you can find the following options:
 * Changing the main micro scheme for your website, either person or organization.
+* A field for adding your google analytics tracking code.
 * Synchronizing settings over a multisite network
 * Basic optimizations for WordPress and Lazy Loading.
 
