@@ -27,18 +27,99 @@ To see how these arrays are set up, examples are given below.
 
 ## Registering new Post Types, Taxonomies, Sidebars or Widgets
 
-For the specific details on the build-up of this configuration array, the WP Register repository may be checked.
+This example registers the reviews custom post type and the reviewsCategory custom taxonomie.
+```php
+$waterfall->config->add( 'register', [
+        'postTypes' => [
+            [
+                'name'      => 'reviews',
+                'plural'    => __( 'Reviews', 'wfr' ),
+                'singular'  => __( 'Review', 'wfr' ),
+                'slug'      => _x('reviews', 'Reviews Slug', 'wfr')
+            ],
+        ],
+        'taxonomies' => [
+            [
+                'name'      => 'reviewsCategory',
+                'object'    => 'reviews',
+                'plural'    => __( 'Categories', 'wfr' ),
+                'singular'  => __( 'Category', 'wfr' ),              
+            ],
+        ]
+] );
+```
+
+For the specific details on the build-up of this configuration array, including how to register custom sidebars, widgets and image sizes, the [WP Register repository](https://github.com/makeitworkpress/wp-register) may be checked.
 
 ## Adding new Options or Option Pages, Customizer Fields or Custom Fields
+This example adds a custom field to the reviews post type, and add extra option fields to the existing option page of the Waterfall theme.
 
-For the specific details on the build-up of this configuration array, the WP Custom Fields repository may be checked.
+```php
+$waterfall->config->add( 'options', [
+        'reviewMeta'    => [
+            'frame'     => 'meta',
+            'fields'    => [
+                'class'     => 'tabs-left',
+                'context'   => 'normal',
+                'id'        => 'wfr_review_meta',
+                'priority'  => 'high',
+                'screen'    => ['reviews'],
+                'single'    => true,
+                'title'     => __('Review Settings', 'wfr'),
+                'type'      => 'post',
+                'sections'  => [
+                    [
+                        'icon'      => 'build',
+                        'id'        => 'general',
+                        'title'     => __('General', 'wfr'),
+                        'fields'    => [
+                            [
+                                'columns'       => 'half',
+                                'id'            => 'reviewed_item',
+                                'title'         => __('Product Reviewed', 'wfr'),
+                                'description'   => __('Name of the Product that is reviewed.', 'wfr'),
+                                'type'          => 'input'                     
+                            ], 
+                        ]
+                    ]
+               ]
+          ]
+      ],
+      'options' => [ // Because the original options array also uses the same key, we merge these arrays.
+            'frame'     => 'options',
+            'fields'    => [
+               'sections'      => [
+                    [
+                        'icon'      => 'star',
+                        'id'        => 'review_general',
+                        'title'     => __('Review Settings', 'wfr'),
+                        'fields'    => [
+                            [
+                                'columns'       => 'fourth',
+                                'id'            => 'rating_style',
+                                'title'         => __('Rating Style', 'wfr'),
+                                'type'          => 'select',   
+                                'options'       => [
+                                    'stars'         => __('Stars', 'wfr'),
+                                    'bars'          => __('Bars', 'wfr'),
+                                ]                         
+                            ],
+                        ]
+                    ]
+                ]
+             ]  
+] );
+```
+
+For the specific details on the build-up of this configuration array, the [WP Custom Fields repository](https://github.com/makeitworkpress/wp-custom-fields) may be checked.
 
 ## Enqueuing new scripts or styles
 
-For the specific details on the build-up of this configuration array, the WP Enqueue repository may be checked.
+For the specific details on the build-up of this configuration array, the [WP Enqueue repository](https://github.com/makeitworkpress/wp-enqueue) may be checked.
 
 ## Registering new Elementor Widgets
 
-For the specific details on the build-up of this configuration array, the WP Enqueue repository may be checked.
+
+## Global Configurations
 
 There is also a global filter available to change any of the configurations load by the Waterfall Theme, namely ``'waterfall_configurations'``. Please note that this filter is executed on two separate points, namely within the ``after_setup_theme`` hook with a priority of 10 and directly.
