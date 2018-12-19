@@ -1,7 +1,7 @@
 Welcome to the waterfall wiki! Here you can find more information concerning the installation of the free Waterfall theme. 
 
 ## Installation
-Download the ZIP file for the master file, rename it to Waterfall and upload it to your WordPress themes directory in your WordPress install.
+Download the ZIP file for the master file, rename it to Waterfall and upload it to your WordPress themes directory in your WordPress install. That wasn't too hard, isn't it?
 
 ## Basic Settings
 The Waterfall theme has basic options available in the options screen to allow you to add Google Analytics and perform basic optimizations. Find more information on the [Settings Wiki Page].  
@@ -16,3 +16,15 @@ The Waterfall theme adds additional options for each type of content. Find more 
 Find more information on extending the Waterfall theme within the [Filters and Hook Wiki] reference. You can also find more information on how to extend configurations on the [Extending Options Wiki Page].
 
 There is also a [basic child-theme](https://github.com/makeitworkpress/waterfall-child) available for Waterfall, so you can easily customize the theme.
+
+Waterfall Theme uses the following dependencies from Make it WorkPress:
+* [WP Components](https://github.com/makeitworkpress/wp-components)
+* [WP Config](https://github.com/makeitworkpress/wp-config)
+* [WP Custom Fields](https://github.com/makeitworkpress/wp-custom-fields)
+* [WP Enqueue](https://github.com/makeitworkpress/wp-enqueue)
+* [WP Register](https://github.com/makeitworkpress/wp-register)
+* [WP Router](https://github.com/makeitworkpress/wp-router)
+* [WP Updater](https://github.com/makeitworkpress/wp-updater)
+
+These dependencies are included using composer.
+For more details on the functioning of these dependencies, visit the repositories of the respective dependency.
