@@ -23,7 +23,7 @@ The add method supports the following keys to add custom content:
 | ``'register'`` | Accepts an array with configuration for the registration of custom post types, taxonomies, image sizes, sidebars and widgets, |
 | ``'routes'`` | Adds an array of custom rewrite rules with matching templates, to set-up custom template routing. |
 
-To see how these arrays are set up, examples are given below.
+To see how these arrays are set up, examples from the Waterfall Reviews plugin are given below.
 
 ## Registering new Post Types, Taxonomies, Sidebars or Widgets
 
@@ -116,10 +116,43 @@ $waterfall->config->add( 'options', [
 For the specific details on the build-up of this configuration array, the [WP Custom Fields repository](https://github.com/makeitworkpress/wp-custom-fields) may be checked.
 
 ## Enqueuing new scripts or styles
+This example adds a couple of new styles and scripts to the theme.
+
+```php
+$waterfall->config->add( 'register', [
+        ['handle' => 'wfr-style', 'src' => WFR_URI . 'assets/css/waterfall-reviews.min.css'], 
+        [
+            'handle'    => 'wfr-scripts', 
+            'localize'  => [
+                'ajaxUrl'       => admin_url( 'admin-ajax.php' ),              
+            ], 
+            'name'      => 'wfr',
+            'src'       => WFR_URI . 'assets/js/waterfall-reviews.js', 
+        ]
+] );
+```
 
 For the specific details on the build-up of this configuration array, the [WP Enqueue repository](https://github.com/makeitworkpress/wp-enqueue) may be checked.
 
 ## Registering new Elementor Widgets
+This example registers the Elementor Widget with the namespaced class (or folder location) described in the array values. It expects that this class is an extension of Elementor\Widget_Base.
+
+```php
+$waterfall->config->add( 'register', [
+    'Waterfall_Reviews\Views\Elementor\Filter',
+    'Waterfall_Reviews\Views\Elementor\Reviews',
+] );
+```
+
+## Registering new Template Routes
+This example matches the /custom/ permalink with the /templates/custom.php template.
+```php
+$waterfall->config->add( 'register', [
+        'custom'    => ['route' => custom/, 'title' => __('Custom Template Title')],
+],  );
+```
+
+For the specific details on the build-up of this configuration array, the [WP Routerrepository](https://github.com/makeitworkpress/wp-router) may be checked.
 
 
 ## Global Configurations
