@@ -27,7 +27,7 @@ To see how these arrays are set up, examples from the Waterfall Reviews plugin a
 
 ## Registering new Post Types, Taxonomies, Sidebars or Widgets
 
-This example registers the reviews custom post type and the reviewsCategory custom taxonomie.
+This example registers the reviews custom post type and the reviewsCategory custom taxonomy.
 ```php
 $waterfall->config->add( 'register', [
         'postTypes' => [
