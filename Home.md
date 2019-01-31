@@ -3,7 +3,7 @@ Welcome to the waterfall wiki! Here you can find more information concerning the
 ## Installation
 Download the ZIP file for the master file, rename the file to waterfall and upload it to your WordPress themes directory in your WordPress install. That wasn't too hard, wasn't it?
 
-The Waterfall Theme has support for WooCommerce and Elementor.
+The Waterfall Theme has support for WooCommerce, Polylang and Elementor.
 
 
 ## Basic Settings
