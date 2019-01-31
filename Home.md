@@ -11,7 +11,7 @@ The Waterfall theme has basic options available in the options screen to allow y
 
 
 ## Customization
-The Waterfall theme has extensive settings in the customizer screen which allow you to customize lay-outs, colors and typography. Find more information on the [Customization Wiki Page](https://github.com/makeitworkpress/waterfall/wiki/Customization).  
+The Waterfall theme has extensive settings in the customizer screen which allow you to customize lay-outs, colours and typography. These settings are automatically extended when new post types are registered. Find more information on the [Customization Wiki Page](https://github.com/makeitworkpress/waterfall/wiki/Customization).  
 
 
 ## Creating Content
