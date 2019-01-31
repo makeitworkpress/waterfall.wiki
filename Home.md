@@ -40,8 +40,8 @@ These dependencies are included using composer. For more details on the function
 ### Alternate Template Structure
 In contrary to how WordPress usually handles its templates files, Waterfall places all templates inside the templates folder. Please find the folder structure for the Waterfall theme below:
 * Assets: Contains all assets, such as CSS and LESS files, JavaScript files and images.
-* Classes: Contains all PHP classes, including the classes for booting the theme, setting up.
-..* Classes\Views: Contains all the classes loading the data to be displayed in templates.
+* Classes: Contains all PHP classes, including the classes for booting the theme, and setting up modules.
+* Classes\Views: Contains all the classes loading the data to be displayed in templates.
 * Configurations: Contains the arrays with all options, meta and customizer configurations
 * Functions: Contains procedural utility functions used by the theme.
 * Templates: Contains all template files, such as index.php and search.php.
