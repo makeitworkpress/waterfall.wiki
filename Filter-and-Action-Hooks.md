@@ -143,6 +143,7 @@ These are filters used in the footer template class, which prepares variables to
 | ---- | ----------------- | ----------- | 
 | ``'waterfall_footer_properties'`` | ``$properties`` The custom footer data properties | The keys for the properties that are loaded for the site footer |
 | ``'waterfall_footer_args'`` | ``$args`` The footer molecule arguments | The arguments for the footer molecule, a component from [WP Components](https://github.com/makeitworkpress/wp-components) |
+| ``'waterfall_footer_scroll_args'`` | ``$args`` The footer molecule arguments | The arguments for the footer scroll atom, a component from [WP Components](https://github.com/makeitworkpress/wp-components) |
 
 ### The header template class
 | Name | Passed parameters | Description | 
