@@ -2,8 +2,8 @@ The Waterfall theme uses the WP Components module, which uses atoms and molecule
 
 The Waterfall theme incorporates a lot of hooks and filters in which you can add new atoms, and sometimes molecules. For more information on the exact configuration of molecules and atoms, the [WP Components wiki](https://github.com/makeitworkpress/wp-components/wiki) can be consulted. WP Components is included by default in the Waterfall theme.
 
-## Adding a slider on every page
-The following example will add a slider molecule to every page, where the image represent attachment ids. We will use the ``waterfall_main_content_begin`` action hook for this, at it executes just after the opening of the ``<main>`` html tag.
+## Adding a Molecule
+The following example will add a slider molecule to every page, where the image represents attachment ids. We will use the ``waterfall_main_content_begin`` action hook for this, at it executes just after the opening of the ``<main>`` HTML tag.
 
 ```php
 add_action('waterfall_main_content_begin', function() {
@@ -29,7 +29,7 @@ add_action('waterfall_main_content_begin', function() {
 
 Again, for more information on the exact configuration of molecules, the [WP Components wiki](https://github.com/makeitworkpress/wp-components/wiki) can be consulted.
 
-##
+## Adding Atoms (within a Molecule)
 The following script adds a small description within the title section of pages, after the other elements within this section. It uses the description atom and the ``waterfall_content_header_args`` Filter Hook to modify the arguments for a Post Header Molecule, a WP Components molecule.
 
 ```php
