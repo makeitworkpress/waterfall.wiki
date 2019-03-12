@@ -37,7 +37,7 @@ add_filter('waterfall_content_header_args', function($args) {
     
     $args['atoms']['details'] = [
         'atom'          => 'description',
-        'properties'    => ['description' => '' . $details . '</div>']
+        'properties'    => ['description' => __('Description', 'language')]
     ];
     return $args;
 
