@@ -47,4 +47,4 @@ add_filter('waterfall_content_header_args', function($args) {
 Again, for more information on the exact configuration of atoms, the [WP Components wiki](https://github.com/makeitworkpress/wp-components/wiki) can be consulted.
 
 ## Filter and Action Hooks
-You can find elaborate information on using filter and action hooks in [Wiki Page for Filter and Action] Hooks(https://github.com/makeitworkpress/waterfall/wiki/Filter-and-Action-Hooks).
+You can find elaborate information on using filter and action hooks in [Wiki Page for Filter and Action Hooks](https://github.com/makeitworkpress/waterfall/wiki/Filter-and-Action-Hooks).
