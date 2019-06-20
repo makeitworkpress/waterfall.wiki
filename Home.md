@@ -1,10 +1,9 @@
-Welcome to the waterfall wiki! Here you can find more information concerning the installation of the free Waterfall theme. 
+Welcome to the Waterfall Wiki! Here you can find more information concerning the installation of the free Waterfall WordPress theme. 
 
 ## Installation
 Download the ZIP file for the latest [release](https://github.com/makeitworkpress/waterfall/releases), rename the file to waterfall and upload it to your WordPress themes directory in your WordPress install. That wasn't too hard, wasn't it?
 
 The Waterfall Theme has support for WooCommerce, Polylang and Elementor.
-
 
 ## Basic Settings
 The Waterfall theme has basic options available in the options screen to allow you to add Google Analytics and perform basic optimizations. Find more information on the [Settings Wiki Page](https://github.com/makeitworkpress/waterfall/wiki/Basic-Settings).  
