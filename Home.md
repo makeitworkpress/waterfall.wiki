@@ -20,9 +20,13 @@ The Waterfall theme adds additional options for each type of content. Find more 
 ## Extending Waterfall
 Find more information on extending the Waterfall theme within the [Filter and Action Hooks Wiki](https://github.com/makeitworkpress/waterfall/wiki/Filter-and-Action-Hooks) reference. Waterfall plays nicely together with the Elementor Page Builder Plugin and has hooks available to register new Elementor Widgets. 
 
-In addition, you can add custom fields, options, customizer settings and easily if you are a developer. You can find more information on how to extend configurations on the [Extending Configurations Wiki Page](https://github.com/makeitworkpress/waterfall/wiki/Extending-Configurations). 
+Waterfall works by loading all its options, such as option screens, customizer options, post types, post meta boxes and so forth, from a configurations file.
 
-There is also a [basic child-theme](https://github.com/makeitworkpress/waterfall-child) available for Waterfall, so you can easily customize the theme.
+Subsequently, Waterfall has some build in scripts to easily enqueue styles & scripts, register post types, register sidebars, register navigation menus and much more. This can all be done from hooking onto the configuration files.
+
+In addition, you can easily add **custom post meta fields**, **options pages** and **customizer settings**. You can find more information on how to extend these configurations on the [Extending Configurations Wiki Page](https://github.com/makeitworkpress/waterfall/wiki/Extending-Configurations). 
+
+There is also a [basic child-theme](https://github.com/makeitworkpress/waterfall-child) available for Waterfall, so you can easily customize the theme and add additional configurations.
 
 ### Dependencies
 Waterfall Theme uses the following dependencies from Make it WorkPress:
