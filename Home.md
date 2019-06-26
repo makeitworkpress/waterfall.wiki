@@ -20,7 +20,7 @@ The Waterfall theme adds additional options for each type of content. Find more 
 ## Extending Waterfall
 Find more information on extending the Waterfall theme within the [Filter and Action Hooks Wiki](https://github.com/makeitworkpress/waterfall/wiki/Filter-and-Action-Hooks) reference. Waterfall plays nicely together with the Elementor Page Builder Plugin and has hooks available to register new Elementor Widgets. 
 
-Waterfall works by loading all its options, such as option screens, customizer options, post types, post meta boxes and so forth, from a configurations file.
+Waterfall works by loading all its options, such as option screens, customizer options, post types, post meta boxes and so forth, from a configurations file found in the configurations folder of the theme.
 
 Subsequently, Waterfall has some build in scripts to easily enqueue styles & scripts, register post types, register sidebars, register navigation menus and much more. This can all be done from hooking onto the configuration files.
 
