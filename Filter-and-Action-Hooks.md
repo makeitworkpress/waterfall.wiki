@@ -62,6 +62,7 @@ These action hooks are executed on the index template, used to display archives.
 | ``'waterfall_after_archive_posts'`` | None | Displayed after the archive posts are displayed |
 | ``'waterfall_after_archive_sidebar'`` | None | Displayed after the sidebar is displayed |
 | ``'waterfall_after_archive_content_container'`` | None | Displayed just after the content container ends |
+| ``'waterfall_after_archive_main_content'`` | None | Displayed just after the main content section |
 
 ### The search template
 These action hooks are executed on the search template, used to display search results pages.
@@ -75,6 +76,7 @@ These action hooks are executed on the search template, used to display search r
 | ``'waterfall_after_search_posts'`` | None | Displayed after the search posts are displayed |
 | ``'waterfall_after_search_sidebar'`` | None | Displayed after the sidebar is displayed |
 | ``'waterfall_after_search_content_container'`` | None | Displayed just after the content container ends |
+| ``'waterfall_after_search_main_content'`` | None | Displayed just after the main content section |
 
 ### The 404 template
 These action hooks are executed on the 404-page template.
