@@ -195,7 +195,7 @@ These are filters used in the singular template class, which prepares variables 
 | ---- | ----------------- | ----------- | 
 | ``'waterfall_social_share_networks'`` | ``$networks`` An array of social sharing networks | The keys for the social sharing networks that may be shown in the sharing buttons |
 | ``'waterfall_singular_properties'`` | ``$properties`` The singular template properties | The keys for the properties that are loaded in a singular template |
-| ``'waterfall_singular_scheme'`` | ``$scheme`` The string for the micro scheme | The micro scheme that is used for pages or posts, such as ``'itemscope="itemscope" itemtype="http://schema.org/CreativeWork"'``  |
+| ``'waterfall_singular_schema'`` | ``$scheme`` The string for the microdata schema | The microdata schema that is used for pages or posts, such as ``'itemscope="itemscope" itemtype="http://schema.org/CreativeWork"'``  |
 | ``'waterfall_content_header_args'`` | ``$args`` The singular template title header molecule arguments | The arguments for the singular template post-header molecule, a component from [WP Components](https://github.com/makeitworkpress/wp-components) |
 | ``'waterfall_content_content_args'`` | ``$args`` The array of singular template content arguments | The arguments for the content displayed in singular templates. This content is a component from [WP Components](https://github.com/makeitworkpress/wp-components) |
 | ``'waterfall_content_sidebar_args'`` | ``$args`` The array of singular template sidebar arguments | The arguments for the sidebar displayed in singular templates. This sidebar is a component from [WP Components](https://github.com/makeitworkpress/wp-components) |
