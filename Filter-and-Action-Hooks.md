@@ -208,7 +208,7 @@ These are the filters used in utility functions.
 
 | Name | Passed parameters | Description | 
 | ---- | ----------------- | ----------- | 
-| ``'waterfall_main_scheme'`` | ``$scheme`` The microscheme | Returns the main microscheme used in the theme, such as ``'http://schema.org/WebPageElement'``. |
+| ``'waterfall_main_schema'`` | ``$schema`` The microscheme | Returns the main microscheme used in the theme, such as ``'http://schema.org/WebPageElement'``. |
 | ``'waterfall_image_sizes'`` | ``$options`` The array of image sizes | Returns the array of image sizes, for example used in customizer fields. |
 | ``'waterfall_column_options'`` | ``$options`` The array of columns | Returns the array of columns, used in customizer fields. |
 | ``'waterfall_grid_gaps'`` | ``$options`` The array of columns | Returns the array of supported grid gaps, used in customizer fields. |
