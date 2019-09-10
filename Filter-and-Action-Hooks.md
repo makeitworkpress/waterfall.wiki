@@ -120,7 +120,7 @@ These are general filters.
 
 | Name | Passed parameters | Description | 
 | ---- | ----------------- | ----------- | 
-| ``'waterfall_blog_scheme_post_types'`` | ``$types`` The array of post types| The array with post type names that may receive BlogPosting microdata schemes. |
+| ``'waterfall_blog_schema_post_types'`` | ``$types`` The array of post types| The array with post type names that may receive BlogPosting microdata schemas. |
 | ``'waterfall_configurations'`` | ``$templates`` The array of configurations | The array with all configurations that are loaded for the Waterfall theme. |
 | ``'waterfall_execute_methods'`` | ``$methods`` The array of methods | The array with all configuration keys and corresponding classes that are responsible for implementing these respective configurations. |
 | ``'waterfall_language_path'`` | ``$path`` The language path | The current path to the languages files. |
