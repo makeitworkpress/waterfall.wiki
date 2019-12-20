@@ -35,6 +35,8 @@ These action hooks are executed on the main footer template.
 ### The singular template
 These action hooks are executed on the singular template, used to display pages and posts. The hooks are dynamically formed, using the post type object name indicated by {post-type}. For a post, this is for example ``'waterfall_before_post_header'``.
 
+Please note that these hooks are not executed if the Theme Builder from Elementor Pro is used to designing a singular page.
+
 | Name | Passed parameters | Description | 
 | ---- | ----------------- | ----------- | 
 | ``'waterfall_before_{post-type}_header'`` | None | Executed before the singular title header |
@@ -51,7 +53,7 @@ These action hooks are executed on the singular template, used to display pages 
 | ``'waterfall_after_{post-type}_footer'`` | None | Displayed just after the content footer is displayed |
 
 ### The index template
-These action hooks are executed on the index template, used to display archives.
+These action hooks are executed on the index template, used to display archives. Please note that these hooks are not executed if the Theme Builder from Elementor Pro is used to design archives.
 
 | Name | Passed parameters | Description | 
 | ---- | ----------------- | ----------- | 
@@ -65,7 +67,7 @@ These action hooks are executed on the index template, used to display archives.
 | ``'waterfall_after_archive_main_content'`` | None | Displayed just after the main content section |
 
 ### The search template
-These action hooks are executed on the search template, used to display search results pages.
+These action hooks are executed on the search template, used to display search results pages. Please note that these hooks are not executed if the Theme Builder from Elementor Pro is used to design search pages.
 
 | Name | Passed parameters | Description | 
 | ---- | ----------------- | ----------- | 
@@ -79,7 +81,7 @@ These action hooks are executed on the search template, used to display search r
 | ``'waterfall_after_search_main_content'`` | None | Displayed just after the main content section |
 
 ### The 404 template
-These action hooks are executed on the 404-page template.
+These action hooks are executed on the 404-page template. Please note that these hooks are not executed if the Theme Builder from Elementor Pro is used to design search pages.
 
 | Name | Passed parameters | Description | 
 | ---- | ----------------- | ----------- | 
@@ -87,7 +89,7 @@ These action hooks are executed on the 404-page template.
 | ``'waterfall_after_404_header'`` | None | Executed after the 404 title header |
 
 ### The products archive template
-These action hooks are executed on the products archive template, usually the Woocommerce Catalog page.
+These action hooks are executed on the products archive template, usually the Woocommerce Catalog page. Please note that these hooks are not executed if the Theme Builder from Elementor Pro is used to design shopping pages.
 
 | Name | Passed parameters | Description | 
 | ---- | ----------------- | ----------- | 
@@ -100,7 +102,7 @@ These action hooks are executed on the products archive template, usually the Wo
 | ``'waterfall_after_product_archive_content_container'`` | None | Displayed just after the content container ends |
 
 ### The single products template
-These action hooks are executed on the products archive template, usually a Woocommerce single product.
+These action hooks are executed on the products archive template, usually a Woocommerce single product. Please note that these hooks are not executed if the Theme Builder from Elementor Pro is used to design product pages.
 
 | Name | Passed parameters | Description | 
 | ---- | ----------------- | ----------- | 
