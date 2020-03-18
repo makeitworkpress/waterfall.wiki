@@ -119,7 +119,7 @@ For the specific details on the build-up of this configuration array, the [WP Cu
 This example adds a couple of new styles and scripts to the theme.
 
 ```php
-$waterfall->config->add( 'register', [
+$waterfall->config->add( 'enqueue', [
         ['handle' => 'wfr-style', 'src' => WFR_URI . 'assets/css/waterfall-reviews.min.css'], 
         [
             'handle'    => 'wfr-scripts', 
@@ -138,7 +138,7 @@ For the specific details on the build-up of this configuration array, the [WP En
 This example registers the Elementor Widget with the namespaced class (or folder location) described in the array values. It expects that this class is an extension of Elementor\Widget_Base.
 
 ```php
-$waterfall->config->add( 'register', [
+$waterfall->config->add( 'elementor', [
     'Waterfall_Reviews\Views\Elementor\Filter',
     'Waterfall_Reviews\Views\Elementor\Reviews',
 ] );
@@ -147,7 +147,7 @@ $waterfall->config->add( 'register', [
 ## Registering new Template Routes
 This example matches the /custom/ permalink with the /templates/custom.php template.
 ```php
-$waterfall->config->add( 'register', [
+$waterfall->config->add( 'routes', [
         'custom'    => ['route' => custom/, 'title' => __('Custom Template Title')],
 ],  );
 ```
