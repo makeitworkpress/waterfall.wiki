@@ -210,8 +210,8 @@ These are the filters used in utility functions.
 
 | Name | Passed parameters | Description | 
 | ---- | ----------------- | ----------- | 
-| ``'waterfall_main_schema'`` | ``$schema`` The microscheme | Returns the main microscheme used in the theme, such as ``'http://schema.org/WebPageElement'``. |
-| ``'waterfall_image_sizes'`` | ``$options`` The array of image sizes | Returns the array of image sizes, for example used in customizer fields. |
+| ``'waterfall_main_schema'`` | ``$schema`` The micro scheme | Returns the main micro scheme used in the theme, such as ``'http://schema.org/WebPageElement'``. |
+| ``'waterfall_image_sizes'`` | ``$options`` The array of image sizes | Returns the array of image sizes, for example, used in customizer fields. |
 | ``'waterfall_column_options'`` | ``$options`` The array of columns | Returns the array of columns, used in customizer fields. |
 | ``'waterfall_grid_gaps'`` | ``$options`` The array of columns | Returns the array of supported grid gaps, used in customizer fields. |
 | ``'waterfall_sidebar_options'`` | ``$options`` The array of sidebar options | Returns the array of sidebar options, used in customizer fields. |
@@ -222,4 +222,5 @@ These are the filters used in utility functions.
 | ``'waterfall_background_options'`` | ``$options`` The array of background options | Returns the array of featured image options, used in the customizer. |
 | ``'waterfall_float_options'`` | ``$options`` The array of float options | Returns the array of element floating options, used in the customizer. |
 | ``'waterfall_grid_options'`` | ``$options`` The array of grid options | Returns the array of post display style options, used in the customizer. |
-| ``'waterfall_social_loaded_networks'`` | ``$networks`` The array of social sharing networks | Returns the array of social networks that is checked against social sharing networks registered in the customizer |
+| ``'waterfall_social_loaded_networks'`` | ``$networks`` The array of social sharing networks | Returns the array of social networks that are checked against social sharing networks registered in the customizer |
+| ``'waterfall_archive_post_type'`` | ``$type`` The post type archive | Returns the primary post type for a given archive |
