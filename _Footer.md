@@ -1,1 +1,1 @@
-The Waterfall WordPress Theme was developed by Michiel Tramper from [Make it WorkPress](https://makeitwork.press/wordpress-themes/waterfall)
+The Waterfall WordPress Theme was developed by [Make it WorkPress](https://makeitwork.press/scripts/waterfall)
