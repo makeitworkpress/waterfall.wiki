@@ -1,50 +1,78 @@
-The Waterfall theme uses the WP Components module, which uses atoms and molecules to build a website. An atom is a single, reusable and commonly used component. Think of modules such as a set of sharing buttons, a title, an image, a list of category terms and so forth. 
+Waterfall builds its templates with [WP Components](https://github.com/makeitworkpress/wp-components), a library of components that is included in the theme. The components are of two types:
+* An **atom** is a single component, such as a title, a button, an image, sharing buttons, breadcrumbs or a list of terms.
+* A **molecule** consists of multiple atoms, such as the site header, a grid of posts, a slider or a section.
 
-The Waterfall theme incorporates a lot of hooks and filters in which you can add new atoms, and sometimes molecules. For more information on the exact configuration of molecules and atoms, the [WP Components wiki](https://github.com/makeitworkpress/wp-components/wiki) can be consulted. WP Components is included by default in the Waterfall theme.
+Many filter hooks of Waterfall pass the arguments of these components, so you can add, change or remove atoms. For the components and their properties, see the [WP Components repository](https://github.com/makeitworkpress/wp-components).
+
+## Rendering components
+Components are rendered with the `Build` class of WP Components, or with the shorter helper functions `wpc_atom()` and `wpc_molecule()`. Both accept the name of the component, an array of properties and whether to render (`true`, the default) or return the component.
+
+```php
+// Renders a button atom
+wpc_atom('button', ['label' => __('Contact us', 'textdomain'), 'attributes' => ['href' => '/contact/']]);
+
+// Returns the breadcrumbs atom as a string
+$breadcrumbs = MakeitWorkPress\WP_Components\Build::atom('breadcrumbs', [], false);
+```
 
 ## Adding a Molecule
-The following example will add a slider molecule to every page, where the image represents attachment ids. We will use the ``waterfall_main_content_begin`` action hook for this, at it executes just after the opening of the ``<main>`` HTML tag.
+This example adds a slider molecule at the beginning of the main content of every page, with two images by their attachment ids. It uses the `waterfall_main_content_begin` action hook, which is executed just after the opening `<main>` tag. The slider uses [Tiny Slider](https://github.com/ganlanyuan/tiny-slider), and its `options` are passed to Tiny Slider.
 
 ```php
 add_action('waterfall_main_content_begin', function() {
 
-    MakeitWorkPress\WP_Components\Build::molecule('slider', [
+    wpc_molecule('slider', [
         'attributes'    => [
             'class' => 'case-image-slider'
         ],
         'options'       => [
-            'animation'     => 'slide',
-            'controlNav'    => true,
-            'directionNav'  => false,
-            'smootHeight'   => false
-        ],                    
-        'slides' => [
-            ['image' => 14],
-            ['image' => 17]
+            'autoHeight'    => true,
+            'controls'      => false,
+            'mode'          => 'carousel',
+            'nav'           => true
+        ],
+        'slides'        => [
+            ['image' => ['image' => 14, 'size' => 'hd']],
+            ['image' => ['image' => 17, 'size' => 'hd']]
         ]
     ]);
 
 });
 ```
 
-Again, for more information on the exact configuration of molecules, the [WP Components wiki](https://github.com/makeitworkpress/wp-components/wiki) can be consulted.
+The `image` of a slide accepts the properties of the image atom. Slides can also contain `atoms` and a `video`.
 
-## Adding Atoms (within a Molecule)
-The following script adds a small description within the title section of pages, after the other elements within this section. It uses the description atom and the ``waterfall_content_header_args`` Filter Hook to modify the arguments for a Post Header Molecule, a WP Components molecule.
+## Adding Atoms to a Molecule
+This example adds a description at the end of the title section of single posts and pages. It uses the `waterfall_content_header_args` filter, which passes the arguments for the title section. The atoms in this section are keyed by name, such as `title`, `description` and `image`, so you can also change or remove existing atoms.
 
 ```php
 add_filter('waterfall_content_header_args', function($args) {
-    
+
     $args['atoms']['details'] = [
         'atom'          => 'description',
-        'properties'    => ['description' => __('Description', 'language')]
+        'properties'    => ['description' => __('Description', 'textdomain')]
     ];
+
     return $args;
 
-}, 10, 1);
-``` 
+});
+```
 
-Again, for more information on the exact configuration of atoms, the [WP Components wiki](https://github.com/makeitworkpress/wp-components/wiki) can be consulted.
+The same approach works for the other `_args` filters, such as `waterfall_archive_header_args` for the title section of archives. In the posts molecule, used by `waterfall_archive_posts_args` and `waterfall_related_args`, the atoms of each post are found under `post_properties`, in `header_atoms`, `content_atoms` and `footer_atoms`.
+
+## Blocks
+WP Components also registers its atoms and molecules as blocks, named `wpc/{component}`, such as `wpc/button` or `wpc/slider`. In the block editor, you find them in the Components: Atoms and Components: Molecules categories. The blocks are rendered with the same templates as the PHP functions.
+
+The configuration of WP Components can be changed with the `wf_wp_components_config` filter. For example, this disables the blocks:
+
+```php
+add_filter('wf_wp_components_config', function($config) {
+    $config['blocks'] = false;
+    return $config;
+});
+```
+
+The available configuration keys are listed in the [WP Components repository](https://github.com/makeitworkpress/wp-components). Use this filter in a plugin or in the functions.php of a child theme, because WP Components is loaded when the theme boots.
 
 ## Filter and Action Hooks
-You can find elaborate information on using filter and action hooks in [Wiki Page for Filter and Action Hooks](https://github.com/makeitworkpress/waterfall/wiki/Filter-and-Action-Hooks).
+For all filter and action hooks of Waterfall, see the [Filter and Action Hooks](https://github.com/makeitworkpress/waterfall/wiki/Filter-and-Action-Hooks) page.

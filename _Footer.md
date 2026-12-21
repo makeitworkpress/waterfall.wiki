@@ -1,1 +1,1 @@
-The Waterfall WordPress Theme was developed by [Make it WorkPress](https://makeitwork.press/scripts/waterfall)
+Waterfall is maintained by [Make it WorkPress](https://makeitwork.press).

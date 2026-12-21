@@ -1,226 +1,252 @@
-Waterfall has many filters and action hooks which allow you to modify settings and templates.
+Waterfall has action and filter hooks to change its templates, settings and configurations. This page lists all hooks of the theme. The components of WP Components and the other Make it WorkPress packages have hooks of their own, which are documented in their repositories.
 
 ## Action Hooks
-The Action Hooks are categorized below.
+Action hooks allow you to add content at specific places in the templates. None of the action hooks of Waterfall pass parameters.
 
-### The shop template class
-These action hooks are executed on the Woocommerce shopping catalog page.
+```php
+// Displays a notice above the content of single posts
+add_action('waterfall_before_post_content', function() {
+    echo '<p class="post-notice">' . esc_html__('This article is updated regularly.', 'textdomain') . '</p>';
+});
+```
 
-| Name | Passed parameters | Description | 
-| ---- | ----------------- | ----------- | 
-| ``'woocommerce_archive_description'`` | None | The description in the Woocommerce catalog page. |
-| ``'woocommerce_before_shop_loop'`` | None | The hook executed before the loop of products in the Woocommerce catalog page. |
-| ``'woocommerce_shop_loop'`` | None | The hook executed within the loop of products in the Woocommerce catalog page |
-| ``'woocommerce_after_shop_loop'`` | None | The hook executed after the loop of products in the Woocommerce catalog page. |
-| ``'woocommerce_no_products_found'`` | None | The hook executed when no products are found in the Woocommerce catalog page. |
+### Header and footer
+These hooks are executed on every page that uses the header and footer of the theme (`templates/header.php` and `templates/footer.php`).
 
-### The header template
-These action hooks are executed on the main header template.
+| Name | Description |
+| ---- | ----------- |
+| `waterfall_before_header` | Executed before the site header. |
+| `waterfall_after_header` | Executed after the site header. |
+| `waterfall_main_content_begin` | Executed just after the opening `<main>` tag. |
+| `waterfall_main_content_end` | Executed just before the closing `</main>` tag. |
+| `waterfall_before_footer` | Executed before the site footer. |
+| `waterfall_after_footer` | Executed after the site footer. |
 
-| Name | Passed parameters | Description | 
-| ---- | ----------------- | ----------- | 
-| ``'waterfall_before_header'`` | None | Executed before the display of the navigation header |
-| ``'waterfall_after_header'`` | None | Executed after the display of the navigation header |
-| ``'waterfall_main_content_begin'`` | None | Executed just after the main html tag |
+### Singular template
+These hooks are executed in `templates/singular.php`, used for single posts, pages and other post types. The `{post_type}` in the name is the name of the post type, so for posts the first hook is `waterfall_before_post_header`, and for pages `waterfall_before_page_header`.
 
-### The footer template
-These action hooks are executed on the main footer template.
+These hooks are not executed if the page is designed with the theme builder of Elementor Pro.
 
-| Name | Passed parameters | Description | 
-| ---- | ----------------- | ----------- | 
-| ``'waterfall_before_footer'`` | None | Executed before the display of the main footer |
-| ``'waterfall_after_footer'`` | None | Executed after the display of the main footer |
-| ``'waterfall_main_content_end'`` | None | Executed just before the clsoing of main html tag |
+| Name | Description |
+| ---- | ----------- |
+| `waterfall_before_{post_type}_header` | Executed before the title section. |
+| `waterfall_after_{post_type}_header` | Executed after the title section. |
+| `waterfall_before_{post_type}_content_container` | Executed before the container with the content and sidebar. |
+| `waterfall_before_{post_type}_content` | Executed before the content. |
+| `waterfall_after_{post_type}_content` | Executed after the content. |
+| `waterfall_after_{post_type}_sidebar` | Executed after the sidebar. |
+| `waterfall_after_{post_type}_content_container` | Executed after the container with the content and sidebar. |
+| `waterfall_after_{post_type}_main_content` | Executed after the main content section. |
+| `waterfall_before_{post_type}_related` | Executed before the related posts and post navigation. |
+| `waterfall_after_{post_type}_related` | Executed after the related posts and post navigation. |
+| `waterfall_before_{post_type}_footer` | Executed before the content footer, which contains elements such as the author and comments. |
+| `waterfall_after_{post_type}_footer` | Executed after the content footer. |
 
-### The singular template
-These action hooks are executed on the singular template, used to display pages and posts. The hooks are dynamically formed, using the post type object name indicated by {post-type}. For a post, this is for example ``'waterfall_before_post_header'``.
+If a function is hooked to the `related` or `footer` hooks of a post type, that section is displayed even if it has no related posts, navigation, author, comments or sharing buttons enabled.
 
-Please note that these hooks are not executed if the Theme Builder from Elementor Pro is used to designing a singular page.
+### Archive template
+These hooks are executed in `templates/index.php`, used for archives and the blog page. They are not executed if the archive is designed with the theme builder of Elementor Pro.
 
-| Name | Passed parameters | Description | 
-| ---- | ----------------- | ----------- | 
-| ``'waterfall_before_{post-type}_header'`` | None | Executed before the singular title header |
-| ``'waterfall_after_{post-type}_header'`` | None | Executed after the search title header |
-| ``'waterfall_before_{post-type}_content_container'`` | None | Displayed just before the content container begins |
-| ``'waterfall_before_{post-type}_content'`` | None | Displayed before the content is displayed |
-| ``'waterfall_after_{post-type}_content'`` | None | Displayed after the content is displayed |
-| ``'waterfall_after_{post-type}_sidebar'`` | None | Displayed after the sidebar is displayed |
-| ``'waterfall_after_{post-type}_content_container'`` | None | Displayed just after the content container ends |
-| ``'waterfall_after_{post-type}_main_content'`` | None | Displayed just after the main content wrapper ends |
-| ``'waterfall_before_{post-type}_related'`` | None | Displayed just before the related posts content is displayed |
-| ``'waterfall_after_{post-type}_related'`` | None | Displayed just after the related posts content is displayed |
-| ``'waterfall_before_{post-type}_footer'`` | None | Displayed just before the content footer is displayed |
-| ``'waterfall_after_{post-type}_footer'`` | None | Displayed just after the content footer is displayed |
+| Name | Description |
+| ---- | ----------- |
+| `waterfall_before_archive_header` | Executed before the archive title section. |
+| `waterfall_after_archive_header` | Executed after the archive title section. |
+| `waterfall_before_archive_content_container` | Executed before the container with the posts and sidebar. |
+| `waterfall_before_archive_posts` | Executed before the posts. |
+| `waterfall_after_archive_posts` | Executed after the posts. |
+| `waterfall_after_archive_sidebar` | Executed after the sidebar. |
+| `waterfall_after_archive_content_container` | Executed after the container with the posts and sidebar. |
+| `waterfall_after_archive_main_content` | Executed after the main content section. |
 
-### The index template
-These action hooks are executed on the index template, used to display archives. Please note that these hooks are not executed if the Theme Builder from Elementor Pro is used to design archives.
+### Search template
+These hooks are executed in `templates/search.php`, used for search results. They are not executed if the search page is designed with the theme builder of Elementor Pro.
 
-| Name | Passed parameters | Description | 
-| ---- | ----------------- | ----------- | 
-| ``'waterfall_before_archive_header'`` | None | Executed before the archive title header |
-| ``'waterfall_after_archive_header'`` | None | Executed after the archive title header |
-| ``'waterfall_before_archive_content_container'`` | None | Displayed just before the content container begins |
-| ``'waterfall_before_archive_posts'`` | None | Displayed before the archive posts are displayed |
-| ``'waterfall_after_archive_posts'`` | None | Displayed after the archive posts are displayed |
-| ``'waterfall_after_archive_sidebar'`` | None | Displayed after the sidebar is displayed |
-| ``'waterfall_after_archive_content_container'`` | None | Displayed just after the content container ends |
-| ``'waterfall_after_archive_main_content'`` | None | Displayed just after the main content section |
+| Name | Description |
+| ---- | ----------- |
+| `waterfall_before_search_header` | Executed before the search title section. |
+| `waterfall_after_search_header` | Executed after the search title section. |
+| `waterfall_before_search_content_container` | Executed before the container with the results and sidebar. |
+| `waterfall_before_search_posts` | Executed before the search results. |
+| `waterfall_after_search_posts` | Executed after the search results. |
+| `waterfall_after_search_sidebar` | Executed after the sidebar. |
+| `waterfall_after_search_content_container` | Executed after the container with the results and sidebar. |
+| `waterfall_after_search_main_content` | Executed after the main content section. |
 
-### The search template
-These action hooks are executed on the search template, used to display search results pages. Please note that these hooks are not executed if the Theme Builder from Elementor Pro is used to design search pages.
+### 404 template
+These hooks are executed in `templates/404.php`. They are not executed if the 404 page is designed with the theme builder of Elementor Pro.
 
-| Name | Passed parameters | Description | 
-| ---- | ----------------- | ----------- | 
-| ``'waterfall_before_search_header'`` | None | Executed before the search title header |
-| ``'waterfall_after_search_header'`` | None | Executed after the search title header |
-| ``'waterfall_before_search_content_container'`` | None | Displayed just before the content container begins |
-| ``'waterfall_before_search_posts'`` | None | Displayed before the search posts are displayed |
-| ``'waterfall_after_search_posts'`` | None | Displayed after the search posts are displayed |
-| ``'waterfall_after_search_sidebar'`` | None | Displayed after the sidebar is displayed |
-| ``'waterfall_after_search_content_container'`` | None | Displayed just after the content container ends |
-| ``'waterfall_after_search_main_content'`` | None | Displayed just after the main content section |
+| Name | Description |
+| ---- | ----------- |
+| `waterfall_before_404_header` | Executed before the 404 title section. |
+| `waterfall_after_404_header` | Executed after the 404 title section. |
 
-### The 404 template
-These action hooks are executed on the 404-page template. Please note that these hooks are not executed if the Theme Builder from Elementor Pro is used to design search pages.
+### WooCommerce templates
+These hooks are executed in `templates/woocommerce/archive-product.php` (the shop and product archives) and `templates/woocommerce/single-product.php` (single products). They are not executed if these pages are designed with the theme builder of Elementor Pro.
 
-| Name | Passed parameters | Description | 
-| ---- | ----------------- | ----------- | 
-| ``'waterfall_before_404_header'`` | None | Executed before the 404 title header |
-| ``'waterfall_after_404_header'`` | None | Executed after the 404 title header |
+| Name | Description |
+| ---- | ----------- |
+| `waterfall_before_product_archive_header` | Executed before the product archive title section. |
+| `waterfall_after_product_archive_header` | Executed after the product archive title section. |
+| `waterfall_before_product_archive_content_container` | Executed before the container with the products and sidebar. |
+| `waterfall_before_product_archive_posts` | Executed before the products. |
+| `waterfall_after_product_archive_posts` | Executed after the products. |
+| `waterfall_after_product_archive_sidebar` | Executed after the sidebar. |
+| `waterfall_after_product_archive_content_container` | Executed after the container with the products and sidebar. |
+| `waterfall_before_product_breadcrumbs` | Executed before the breadcrumbs of a single product. |
+| `waterfall_before_product_content_container` | Executed before the container with the product and sidebar. |
+| `waterfall_before_product_content` | Executed before the product content. |
+| `waterfall_after_product_content` | Executed after the product content. |
+| `waterfall_after_product_sidebar` | Executed after the sidebar. |
+| `waterfall_after_product_content_container` | Executed after the container with the product and sidebar. |
 
-### The products archive template
-These action hooks are executed on the products archive template, usually the Woocommerce Catalog page. Please note that these hooks are not executed if the Theme Builder from Elementor Pro is used to design shopping pages.
+The product archive template also executes the hooks of WooCommerce itself: `woocommerce_archive_description`, `woocommerce_before_shop_loop`, `woocommerce_shop_loop`, `woocommerce_after_shop_loop` and `woocommerce_no_products_found`, and the `woocommerce_show_page_title` filter.
 
-| Name | Passed parameters | Description | 
-| ---- | ----------------- | ----------- | 
-| ``'waterfall_before_product_archive_header'`` | None | Executed before the product catalog title header |
-| ``'waterfall_after_product_archive_header'`` | None | Executed after the product catalog title header |
-| ``'waterfall_before_product_archive_content_container'`` | None | Displayed just before the content container begins |
-| ``'waterfall_before_product_archive_posts'`` | None | Displayed before the products are displayed |
-| ``'waterfall_after_product_archive_posts'`` | None | Displayed after the products are displayed |
-| ``'waterfall_after_product_archive_sidebar'`` | None | Displayed after the sidebar is displayed |
-| ``'waterfall_after_product_archive_content_container'`` | None | Displayed just after the content container ends |
+### bbPress template
+These hooks are executed in `templates/bbpress/bbpress-template.php`, used for the pages of bbPress. They are not executed if the page is designed with the theme builder of Elementor Pro.
 
-### The single products template
-These action hooks are executed on the products archive template, usually a Woocommerce single product. Please note that these hooks are not executed if the Theme Builder from Elementor Pro is used to design product pages.
+| Name | Description |
+| ---- | ----------- |
+| `waterfall_before_bbpress_header` | Executed before the title section. |
+| `waterfall_after_bbpress_header` | Executed after the title section. |
+| `waterfall_before_bbpress_content_container` | Executed before the container with the content and sidebar. |
+| `waterfall_before_bbpress_content` | Executed before the content. Not executed if the content is private. |
+| `waterfall_after_bbpress_content` | Executed after the content. Not executed if the content is private. |
+| `waterfall_after_bbpress_content_container` | Executed after the container with the content and sidebar. |
+| `waterfall_after_bbpress_main_content` | Executed after the main content section. |
+| `waterfall_bbpress_private` | Executed before the notification that is shown instead of the content, if the content is hidden for visitors who are not logged in. This is set per bbPress type in the customizer. |
 
-| Name | Passed parameters | Description | 
-| ---- | ----------------- | ----------- | 
-| ``'waterfall_before_product_breadcrumbs'`` | None | Executed before the display of the breadcrumbs |
-| ``'waterfall_before_product_content_container'`` | None | Displayed just before the content container begins |
-| ``'waterfall_before_product_content'`` | None | Displayed before the product content is displayed |
-| ``'waterfall_after_product_content'`` | None | Displayed after the product content is displayed |
-| ``'waterfall_after_product_sidebar'`` | None | Displayed after the sidebar is displayed |
-| ``'waterfall_after_product_content_container'`` | None | Displayed just after the content container ends |
+### The Events Calendar template
+These hooks are executed in `templates/events-calendar/events-template.php`, used for the views of The Events Calendar.
+
+| Name | Description |
+| ---- | ----------- |
+| `waterfall_before_tribe_events_content_container` | Executed before the content container. |
+| `waterfall_before_tribe_events_content` | Executed before the events content. |
+| `waterfall_after_tribe_events_content` | Executed after the events content. |
+| `waterfall_after_tribe_events_content_container` | Executed after the content container. |
+
+### Elementor template
+The Elementor Full Width (header-footer) page template is replaced by `templates/elementor/header-footer.php`, so the header and footer of Waterfall are used. This template executes the hooks of Elementor: `elementor/page_templates/header-footer/before_content` and `elementor/page_templates/header-footer/after_content`.
 
 &nbsp;
 ## Filter Hooks
-Waterfall utilizes many filter hooks, which are categorized below per function.
+Filter hooks allow you to change data. A filter function should always return the (changed) first parameter.
 
-### General Filter Hooks
-These are general filters.
+### General
+| Name | Parameters | Description |
+| ---- | ---------- | ----------- |
+| `waterfall_configurations` | `$config` The configuration object (`MakeitWorkPress\WP_Config\Config`) | Filters all configurations of the theme just before they are executed, on `after_setup_theme` with priority 10. The configurations are found in `$config->configurations`. See [Extending Configurations](https://github.com/makeitworkpress/waterfall/wiki/Extending-Configurations). |
+| `waterfall_execute_methods` | `$methods` An array with configuration keys and class names | The classes that execute each configuration key: `enqueue`, `register`, `routes` and `options`. |
+| `wf_wp_components_config` | `$config` An array with configurations | The configurations for booting WP Components, such as `blocks`, `css`, `js` and `maps`. Contains the Google Maps API key from the theme settings by default. |
+| `waterfall_language_path` | `$path` The path to the language files | The folder from which the translations are loaded. Defaults to the `languages` folder of the child theme if it exists, otherwise that of Waterfall. |
+| `waterfall_exlude_post_types` | `$post_types` An array of post type names | The public post types that are excluded from the post types Waterfall saves for its settings, such as the customizer post types and the post meta. Note the spelling of `exlude`. |
+| `waterfall_templates` | `$templates` An array of template types | The template types, such as `single` and `archive`, for which WordPress looks for templates in the `templates` folder of the theme. |
+| `waterfall_sidebar_class` | `$class` The class name | The body class that determines the sidebar position, such as `waterfall-right-sidebar`. |
 
-| Name | Passed parameters | Description | 
-| ---- | ----------------- | ----------- | 
-| ``'waterfall_blog_schema_post_types'`` | ``$types`` The array of post types| The array with post type names that may receive BlogPosting microdata schemas. |
-| ``'waterfall_configurations'`` | ``$templates`` The array of configurations | The array with all configurations that are loaded for the Waterfall theme. |
-| ``'waterfall_execute_methods'`` | ``$methods`` The array of methods | The array with all configuration keys and corresponding classes that are responsible for implementing these respective configurations. |
-| ``'waterfall_language_path'`` | ``$path`` The language path | The current path to the languages files. |
-| ``'waterfall_exlude_post_types'`` | ``$path`` The array of post types excluded from saving | Waterfall saves the currently registered post types in the database, so they can be accessed before the ``'init'`` hook is executed. These post types are used in dynamically created customizer fields. This filter allows to filter out some of these post types. |
-| ``'waterfall_templates'`` | ``$templates`` The array of template names | The names for the different WordPress templates that are relocated to the templates/ folder in the Waterfall theme. |
-| ``'waterfall_sidebar_class'`` | ``$class`` The class name | The CSS class name that is added to the body tag for determining the display of the sidebars. |
+### Structured data
+| Name | Parameters | Description |
+| ---- | ---------- | ----------- |
+| `waterfall_blog_schema_post_types` | `$types` An array of post type names | The post types that use the Blog and BlogPosting structured data. Defaults to `['post']`. |
+| `waterfall_blog_scheme_post_types` | `$types` An array of post type names | **Deprecated since 3.1.1.** Use `waterfall_blog_schema_post_types` instead. Still applied after the new filter, but gives a deprecation notice. |
+| `waterfall_main_schema` | `$schema` The schema url | The structured data type of the `<main>` element, such as `http://schema.org/WebPageElement`, `https://schema.org/Blog` or `https://schema.org/SearchResultsPage`. |
+| `waterfall_singular_schema` | `$schema` The schema attributes | The structured data attributes of the article in single posts and pages, such as `itemscope="itemscope" itemtype="http://schema.org/CreativeWork"`. Not applied to post types for which microdata is disabled in the theme settings. |
 
-### Basic Template Classes
-These are filters used by the base class, which prepares data to be inserted into templates.
+```php
+// Uses the blog structured data for the news post type as well
+add_filter('waterfall_blog_schema_post_types', function($types) {
+    $types[] = 'news';
+    return $types;
+});
+```
 
-| Name | Passed parameters | Description | 
-| ---- | ----------------- | ----------- | 
-| ``'waterfall_meta_properties'`` | ``$properties`` The meta properties, ``$class`` The view class which fills these properties.  | The post meta properties load in a template |
-| ``'waterfall_customizer_properties'`` | ``$properties`` The general customizer properties, ``$class`` The view class which fills these properties.  | The general customizer properties load in a template |
-| ``'waterfall_layout_properties'`` | ``$properties`` The layout customizer properties being load for the given template, ``$class`` The view class which fills these properties.  | The layout customizer properties load in a template |
-| ``'waterfall_woocommerce_properties'`` | ``$properties`` The Woocommerce customizer properties, ``$class`` The view class which fills these properties.  | The Woocommerce customizer properties load in a template |
-| ``'waterfall_disabled_section'`` | ``$disabled`` Boolean value if a section is disabled, ``$prefix`` The current section being disabled, ``$context`` A more specific context of the section for singular posts or pages which is disabled.  | If a certain section in a template is disabled |
+### Template data
+Each template has a view class in `classes/views`, which loads the settings it needs and prepares the arguments for the components. The properties filters contain the keys of the settings that are loaded, grouped by their type (such as `options`, `customizer`, `layout` or `meta`). The other filters contain the arguments for the components from [WP Components](https://github.com/makeitworkpress/wp-components), as explained in [Using Atoms & Molecules](https://github.com/makeitworkpress/waterfall/wiki/Using-Atoms-&-Molecules).
 
-### The footer template class
-These are filters used in the footer template class, which prepares variables to be inserted into the actual footer template.
+| Name | Parameters | Description |
+| ---- | ---------- | ----------- |
+| `waterfall_meta_properties` | `$properties` The post meta values, `$class` The name of the view class | The post meta values loaded for a single post or page. |
+| `waterfall_customizer_properties` | `$properties` The customizer values, `$class` The name of the view class | The general customizer values loaded for a template. |
+| `waterfall_layout_properties` | `$properties` The layout values, `$class` The name of the view class | The layout customizer values loaded for a template. |
+| `waterfall_woocommerce_properties` | `$properties` The WooCommerce values, `$class` The name of the view class | The Woocommerce customizer values loaded for a template. |
+| `waterfall_bbpress_properties` | `$properties` The bbPress values, `$class` The name of the view class | The bbPress customizer values loaded for a template. |
+| `waterfall_disabled_section` | `$disabled` Whether the section is disabled, `$prefix` The section, `$context` The context of the post meta | Whether a section of a template is disabled, by the customizer or the post meta. The `$prefix` is the section, prefixed by the type of the template if it has one, such as `post_related` or `header`. |
 
-| Name | Passed parameters | Description | 
-| ---- | ----------------- | ----------- | 
-| ``'waterfall_footer_properties'`` | ``$properties`` The custom footer data properties | The keys for the properties that are loaded for the site footer |
-| ``'waterfall_footer_args'`` | ``$args`` The footer molecule arguments | The arguments for the footer molecule, a component from [WP Components](https://github.com/makeitworkpress/wp-components) |
-| ``'waterfall_footer_scroll_args'`` | ``$args`` The footer molecule arguments | The arguments for the footer scroll atom, a component from [WP Components](https://github.com/makeitworkpress/wp-components) |
+### Site header and footer
+| Name | Parameters | Description |
+| ---- | ---------- | ----------- |
+| `waterfall_header_properties` | `$properties` The setting keys | The settings that are loaded for the site header. |
+| `waterfall_header_args` | `$args` The header arguments | The arguments for the header molecule. |
+| `waterfall_footer_properties` | `$properties` The setting keys | The settings that are loaded for the site footer. |
+| `waterfall_footer_args` | `$args` The footer arguments | The arguments for the footer molecule. |
+| `waterfall_footer_scroll_args` | `$args` The scroll button arguments | The arguments for the scroll atom of the scroll to top button. |
 
-### The header template class
-| Name | Passed parameters | Description | 
-| ---- | ----------------- | ----------- | 
-| ``'waterfall_header_properties'`` | ``$properties`` The custom header data properties | The keys for the properties that are loaded for the site header|
-| ``'waterfall_header_args'`` | ``$args`` The header molecule arguments | The arguments for the header molecule, a component from [WP Components](https://github.com/makeitworkpress/wp-components) |
+### Singular template
+| Name | Parameters | Description |
+| ---- | ---------- | ----------- |
+| `waterfall_singular_properties` | `$properties` The setting keys | The settings that are loaded for single posts and pages. |
+| `waterfall_social_share_networks` | `$networks` An array of network names | The social networks for which sharing buttons can be enabled in the customizer. Defaults to `facebook`, `twitter`, `linkedin`, `pinterest`, `reddit`, `pocket` and `whatsapp`. |
+| `waterfall_content_header_args` | `$args` The title section arguments | The arguments for the title section of single posts and pages, rendered as section molecule. Also used for the title section of single forums, topics, replies and user profiles of bbPress. |
+| `waterfall_content_content_args` | `$args` The content arguments | The arguments for the content atom. |
+| `waterfall_content_sidebar_args` | `$args` The sidebar arguments | The arguments for the sidebar atom. |
+| `waterfall_related_args` | `$args` The related posts arguments | The arguments for the posts molecule that displays the related posts, including the `query_args` for the related posts. |
+| `waterfall_related_paginate_args` | `$args` The pagination arguments | The arguments for the pagination atom that links to the next and previous post. |
+| `waterfall_content_footer_args` | `$args` The content footer arguments | The arguments for the content footer, with the sharing buttons, author and comments, rendered as section molecule. |
 
-### The index template class
-These are filters used in the index template class, which prepares variables to be inserted into the actual index template.
+```php
+// Removes the Pocket sharing button
+add_filter('waterfall_social_share_networks', function($networks) {
+    return array_diff($networks, ['pocket']);
+});
+```
 
-| Name | Passed parameters | Description | 
-| ---- | ----------------- | ----------- | 
-| ``'waterfall_index_properties'`` | ``$properties`` The custom index properties | The keys for the properties that are loaded for the content of archives |
-| ``'waterfall_archive_header_args'`` | ``$args`` The archive title header molecule arguments | The arguments for the archive post-header molecule, a component from [WP Components](https://github.com/makeitworkpress/wp-components) |
-| ``'waterfall_archive_posts_args'`` | ``$args`` The archive posts molecule arguments | The arguments for the archive posts molecule, which is responsible for displaying the posts in an archive. This is a component from [WP Components](https://github.com/makeitworkpress/wp-components) 
+### Archive and search templates
+| Name | Parameters | Description |
+| ---- | ---------- | ----------- |
+| `waterfall_index_properties` | `$properties` The setting keys | The settings that are loaded for archives and search pages. |
+| `waterfall_archive_header_args` | `$args` The title section arguments | The arguments for the title section of archives and search pages. Also used for the forums page of bbPress. |
+| `waterfall_archive_filter_args` | `$args` The filter arguments | The arguments for the terms atom that displays the taxonomy filter above the posts, if enabled in the customizer. |
+| `waterfall_archive_posts_args` | `$args` The posts arguments | The arguments for the posts molecule that displays the posts in archives and search pages. |
+| `waterfall_archive_sidebar_args` | `$args` The sidebar arguments | The arguments for the sidebar atom in archives and search pages. |
 
-### The nothing template class
-These are filters used in the nothing template class, which prepares variables to be inserted into the actual 404 template.
+### 404 template
+| Name | Parameters | Description |
+| ---- | ---------- | ----------- |
+| `waterfall_404_properties` | `$properties` The setting keys | The settings that are loaded for the 404 page. |
+| `waterfall_404_header_args` | `$args` The title section arguments | The arguments for the title section of the 404 page. |
 
-| Name | Passed parameters | Description | 
-| ---- | ----------------- | ----------- | 
-| ``'waterfall_404_properties'`` | ``$properties`` The custom 404 page properties | The keys for the properties that are loaded for the 404 page |
-| ``'waterfall_404_header_args'`` | ``$args`` The 404 page title header molecule arguments | The arguments for the 404 post-header molecule, a component from [WP Components](https://github.com/makeitworkpress/wp-components) |
+### WooCommerce templates
+| Name | Parameters | Description |
+| ---- | ---------- | ----------- |
+| `waterfall_catalog_properties` | `$properties` The setting keys | The settings that are loaded for the shop and product archives. |
+| `waterfall_product_archive_header_args` | `$args` The title section arguments | The arguments for the title section of the shop and product archives. |
+| `waterfall_product_properties` | `$properties` The setting keys | The settings that are loaded for single products. |
+| `waterfall_single_product_breadcrumbs` | `$args` The breadcrumbs arguments | The arguments for the breadcrumbs atom of single products, with the `taxonomy` that is displayed in the breadcrumbs and `archive`. |
 
-### The product template class
-These are filters used in the product template class, which prepares variables to be inserted into the actual single product template.
+### bbPress
+| Name | Parameters | Description |
+| ---- | ---------- | ----------- |
+| `waterfall_bbpress_types` | `$types` An array of bbPress types and their labels | The bbPress types that get customizer settings and sidebars: the forums page, forums, topics and replies. |
+| `bbpress_private_notification` | `$notification` The notification html | The notification shown instead of the content of bbPress pages that are hidden for visitors who are not logged in. |
 
-| Name | Passed parameters | Description | 
-| ---- | ----------------- | ----------- | 
-| ``'waterfall_product_properties'`` | ``$properties`` The single product page properties | The keys for the properties that are loaded for the single product page |
-| ``'waterfall_single_product_breadcrumbs'`` | ``$args`` The breadcrumb arguments | The arguments for the breadcrumbs on a single procuct page. The breadcrumb is a component from [WP Components](https://github.com/makeitworkpress/wp-components) |
+### Customizer options
+These filters contain the choices for customizer settings. Each filter passes an array with the values as keys and the labels as values.
 
-### The shop template class
-These are filters used in the shop template class, which prepares variables to be inserted into the actual product catalog template.
+| Name | Description |
+| ---- | ----------- |
+| `waterfall_image_sizes` | The image sizes that can be selected, such as for featured images. |
+| `waterfall_column_options` | The number of columns of grids. |
+| `waterfall_grid_gaps` | The gaps between the columns of grids. |
+| `waterfall_sidebar_options` | The positions of sidebars. |
+| `waterfall_container_options` | The width options for sections, such as default or fullwidth. |
+| `waterfall_height_options` | The minimum heights of sections, such as the title section. |
+| `waterfall_align_options` | The text alignment options. |
+| `waterfall_button_options` | The options for the scroll button in the title section. |
+| `waterfall_background_options` | The display options for the featured image in the title section. |
+| `waterfall_float_options` | The float options for elements such as images. |
+| `waterfall_grid_options` | The display styles for posts, a grid or a list. |
 
-| Name | Passed parameters | Description | 
-| ---- | ----------------- | ----------- | 
-| ``'waterfall_catalog_properties'`` | ``$properties`` The catalog page properties | The keys for the properties that are loaded for the woocommerce catalog page |
-| ``'woocommerce_show_page_title'`` | ``$show`` Boolean value if the catalog title is shown | The filter for displaying the title in the catalog or shop page |
-| ``'waterfall_product_archive_header_args'`` | ``$args`` The catalog page title header molecule arguments | The arguments for the catalog page post-header molecule, a component from [WP Components](https://github.com/makeitworkpress/wp-components) |
-
-### The singular template class
-These are filters used in the singular template class, which prepares variables to be inserted into the actual singular template.
-
-| Name | Passed parameters | Description | 
-| ---- | ----------------- | ----------- | 
-| ``'waterfall_social_share_networks'`` | ``$networks`` An array of social sharing networks | The keys for the social sharing networks that may be shown in the sharing buttons |
-| ``'waterfall_singular_properties'`` | ``$properties`` The singular template properties | The keys for the properties that are loaded in a singular template |
-| ``'waterfall_singular_schema'`` | ``$scheme`` The string for the microdata schema | The microdata schema that is used for pages or posts, such as ``'itemscope="itemscope" itemtype="http://schema.org/CreativeWork"'``  |
-| ``'waterfall_content_header_args'`` | ``$args`` The singular template title header molecule arguments | The arguments for the singular template post-header molecule, a component from [WP Components](https://github.com/makeitworkpress/wp-components) |
-| ``'waterfall_content_content_args'`` | ``$args`` The array of singular template content arguments | The arguments for the content displayed in singular templates. This content is a component from [WP Components](https://github.com/makeitworkpress/wp-components) |
-| ``'waterfall_content_sidebar_args'`` | ``$args`` The array of singular template sidebar arguments | The arguments for the sidebar displayed in singular templates. This sidebar is a component from [WP Components](https://github.com/makeitworkpress/wp-components) |
-| ``'waterfall_related_args'`` | ``$args`` The array of singular template related posts arguments | The arguments for the related posts displayed in singular templates. The related posts is a component from [WP Components](https://github.com/makeitworkpress/wp-components) |
-| ``'waterfall_related_paginate_args'`` | ``$args`` The array of singular template pagination arguments | The arguments for the post pagination displayed in singular templates. The post pagination is a component from [WP Components](https://github.com/makeitworkpress/wp-components) |
-| ``'waterfall_content_footer_args'`` | ``$args`` The array of singular template content footer arguments | The arguments for the content footer displayed in singular templates. This is the footer of an actual post or page, usually displaying the comments and author information. The content footer is a component from [WP Components](https://github.com/makeitworkpress/wp-components) |
-
-### Utility Filters
-These are the filters used in utility functions.
-
-| Name | Passed parameters | Description | 
-| ---- | ----------------- | ----------- | 
-| ``'waterfall_main_schema'`` | ``$schema`` The micro scheme | Returns the main micro scheme used in the theme, such as ``'http://schema.org/WebPageElement'``. |
-| ``'waterfall_image_sizes'`` | ``$options`` The array of image sizes | Returns the array of image sizes, for example, used in customizer fields. |
-| ``'waterfall_column_options'`` | ``$options`` The array of columns | Returns the array of columns, used in customizer fields. |
-| ``'waterfall_grid_gaps'`` | ``$options`` The array of columns | Returns the array of supported grid gaps, used in customizer fields. |
-| ``'waterfall_sidebar_options'`` | ``$options`` The array of sidebar options | Returns the array of sidebar options, used in customizer fields. |
-| ``'waterfall_container_options'`` | ``$options`` The array of container options | Returns the array of container width options, used in customizer fields. |
-| ``'waterfall_height_options'`` | ``$options`` The array of height options | Returns the array of section height options, used in customizer fields. |
-| ``'waterfall_align_options'`` | ``$options`` The array of align options | Returns the array of text alignment options, used in customizer fields. |
-| ``'waterfall_button_options'`` | ``$options`` The array of button options | Returns the array of button type options, used in customizer fields. |
-| ``'waterfall_background_options'`` | ``$options`` The array of background options | Returns the array of featured image options, used in the customizer. |
-| ``'waterfall_float_options'`` | ``$options`` The array of float options | Returns the array of element floating options, used in the customizer. |
-| ``'waterfall_grid_options'`` | ``$options`` The array of grid options | Returns the array of post display style options, used in the customizer. |
-| ``'waterfall_social_loaded_networks'`` | ``$networks`` The array of social sharing networks | Returns the array of social networks that are checked against social sharing networks registered in the customizer |
-| ``'waterfall_archive_post_type'`` | ``$type`` The post type archive | Returns the primary post type for a given archive |
+### Other utilities
+| Name | Parameters | Description |
+| ---- | ---------- | ----------- |
+| `waterfall_social_loaded_networks` | `$networks` An array of network keys and labels | The social networks of which the urls from the Social Media section of the customizer are loaded, for example for the social icons in the header and footer. |
+| `waterfall_archive_post_type` | `$type` The post type | The main post type of the current archive, which determines the customizer settings that are used. |
