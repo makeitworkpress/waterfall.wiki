@@ -2,6 +2,8 @@ The customizer is the WordPress screen in which you change the appearance of you
 
 You find the customizer under Appearance, Customize, at `/wp-admin/customize.php`.
 
+With the [block theme](https://github.com/makeitworkpress/waterfall/wiki/Block-Theme) enabled, these settings are hidden and no longer applied, as the layout is then edited in the site editor. Their values are kept for when the block theme is disabled.
+
 ## Customizer Settings
 Waterfall adds the following panels and sections to the customizer:
 * **General:** the excerpt length in archives and the lightbox for linked images. If The Events Calendar is active, you can also select a custom page for the events overview.

@@ -1,6 +1,7 @@
 The theme settings can be found under **Waterfall** in the admin menu of your dashboard, at `/wp-admin/admin.php?page=waterfall_options`. Only users that can manage options can access this page. Layout settings are not found here, but in the [customizer](https://github.com/makeitworkpress/waterfall/wiki/Customization).
 
 ## General
+* **Block Theme:** turns Waterfall into a block theme for this site. The layout of the whole site is then edited in the site editor, and the layout, color, typography and social media settings of the customizer and the layout settings of posts are no longer used. See [Block Theme](https://github.com/makeitworkpress/waterfall/wiki/Block-Theme).
 * **Customizer Post Types:** the post types that get layout settings in the customizer and their own sidebars under Widgets. By default, these are posts and pages, and reviews and events if the Waterfall Reviews or Waterfall Events plugin is active.
 * **Enable ElasticPress for Related Posts:** finds the related posts of a post with ElasticPress. This requires ElasticSearch and the ElasticPress plugin.
 
@@ -10,8 +11,8 @@ The theme settings can be found under **Waterfall** in the admin menu of your da
 * **CloudFlare Analytics Token:** loads Cloudflare Web Analytics with this token. You can find the token in the JS snippet that Cloudflare provides.
 
 ### Structured Data
-* **Structured data for Website Representation:** whether the logo of the website represents an organization or a person in the structured data. Select None to leave it out.
-* **Disable Microdata:** removes the structured data from the selected post types.
+* **Structured data for Website Representation:** whether the website represents an organization or a person in the structured data (JSON-LD), with the name and logo of the site. Select None to leave it out.
+* **Disable Structured Data:** removes the structured data of the webpage and the post for the selected post types, for example if a plugin already adds it.
 
 ## Advanced
 * **Synchronize Settings:** on a multisite network, copies the theme settings and the customizer settings of the current site to all other sites in the network that use the same theme. Only network administrators can do this.

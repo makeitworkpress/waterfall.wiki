@@ -1,6 +1,6 @@
 Welcome to the Waterfall Wiki. Here you can find information on installing, configuring and extending the Waterfall WordPress theme.
 
-Waterfall 3.1.1 requires WordPress 6.9 or higher and PHP 8.1 or higher.
+Waterfall 4.0.0 requires WordPress 6.9 or higher and PHP 8.1 or higher.
 
 ## Installation
 Download the ZIP file of the latest [release](https://github.com/makeitworkpress/waterfall/releases) and rename the folder inside it to `waterfall`. Upload this folder to the themes folder of your WordPress installation (`wp-content/themes`), or zip it again and upload it under Appearance, Themes, Add New Theme, Upload Theme. Then activate the theme.
@@ -16,6 +16,9 @@ Waterfall has specific support for the following plugins:
 * **ElasticPress:** optionally finds related posts with ElasticPress.
 * **Polylang:** the language taxonomies are ignored when determining related posts and archives.
 * **Waterfall Events and Waterfall Reviews:** plugins that extend the theme with events and reviews.
+
+## Block Theme
+Waterfall is a classic PHP theme by default, and can also be used as a block theme. With the Block Theme setting enabled, the whole site is edited in the site editor, with block templates that follow the default layout of the theme. Find more information on the [Block Theme](https://github.com/makeitworkpress/waterfall/wiki/Block-Theme) page.
 
 ## Basic Settings
 The theme settings page contains settings for analytics, structured data, optimizations, synchronizing settings over a multisite network and custom post types and taxonomies. Find more information on the [Basic Settings](https://github.com/makeitworkpress/waterfall/wiki/Basic-Settings) page.
@@ -53,8 +56,10 @@ Unlike most themes, Waterfall places its template files in the `templates` folde
 * `classes/views`: the classes that prepare the data displayed in templates, and the Elementor widgets.
 * `configurations`: the arrays with the options, post meta, customizer settings, registrations and scripts.
 * `functions`: utility functions used by the theme, such as `wf_get_data()`.
+* `block-theme`: the `theme.json` and index template of the block theme, see [Block Theme](https://github.com/makeitworkpress/waterfall/wiki/Block-Theme).
 * `languages`: the translation files.
-* `templates`: the template files, such as `index.php`, `singular.php` and `search.php`, and the templates for supported plugins.
+* `parts`: the template parts of the block theme, the header and footer.
+* `templates`: the template files, such as `index.php`, `singular.php` and `search.php`, and the templates for supported plugins. It also contains the templates of the block theme, such as `single.html`.
 * `vendor`: the composer dependencies.
 
 A child theme can override a template by placing a file with the same name in its own `templates` folder.

@@ -1,5 +1,7 @@
 You edit posts, pages and other content in the WordPress dashboard. Waterfall adds settings to change the layout of each post or page.
 
+With the [block theme](https://github.com/makeitworkpress/waterfall/wiki/Block-Theme) enabled, these settings are hidden. Select a template for a post or page in the editor, and change the templates in the site editor.
+
 ## Custom Fields in Posts and Pages
 Waterfall adds a **Custom Fields** meta box to posts, pages and the other public post types that are known to the theme. With The Events Calendar active, events get the meta box as well, with fewer settings. The settings are saved in the `waterfall_meta` post meta.
 

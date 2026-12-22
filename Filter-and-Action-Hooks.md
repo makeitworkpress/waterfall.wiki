@@ -1,4 +1,4 @@
-Waterfall has action and filter hooks to change its templates, settings and configurations. This page lists all hooks of the theme. The components of WP Components and the other Make it WorkPress packages have hooks of their own, which are documented in their repositories.
+Waterfall has action and filter hooks to change its templates, settings and configurations. This page lists all hooks of the theme. The action hooks and the filters for template data are used by the PHP templates of the classic theme, not by the [block theme](https://github.com/makeitworkpress/waterfall/wiki/Block-Theme). The components of WP Components and the other Make it WorkPress packages have hooks of their own, which are documented in their repositories.
 
 ## Action Hooks
 Action hooks allow you to add content at specific places in the templates. None of the action hooks of Waterfall pass parameters.
@@ -142,14 +142,17 @@ Filter hooks allow you to change data. A filter function should always return th
 | `waterfall_exlude_post_types` | `$post_types` An array of post type names | The public post types that are excluded from the post types Waterfall saves for its settings, such as the customizer post types and the post meta. Note the spelling of `exlude`. |
 | `waterfall_templates` | `$templates` An array of template types | The template types, such as `single` and `archive`, for which WordPress looks for templates in the `templates` folder of the theme. |
 | `waterfall_sidebar_class` | `$class` The class name | The body class that determines the sidebar position, such as `waterfall-right-sidebar`. |
+| `waterfall_block_theme` | `$enabled` Whether the Block Theme setting is enabled | Enables or disables the block theme, regardless of the setting. Add this filter in a plugin or in the `functions.php` of a child theme. See [Block Theme](https://github.com/makeitworkpress/waterfall/wiki/Block-Theme). |
 
 ### Structured data
 | Name | Parameters | Description |
 | ---- | ---------- | ----------- |
 | `waterfall_blog_schema_post_types` | `$types` An array of post type names | The post types that use the Blog and BlogPosting structured data. Defaults to `['post']`. |
-| `waterfall_blog_scheme_post_types` | `$types` An array of post type names | **Deprecated since 3.1.1.** Use `waterfall_blog_schema_post_types` instead. Still applied after the new filter, but gives a deprecation notice. |
-| `waterfall_main_schema` | `$schema` The schema url | The structured data type of the `<main>` element, such as `http://schema.org/WebPageElement`, `https://schema.org/Blog` or `https://schema.org/SearchResultsPage`. |
-| `waterfall_singular_schema` | `$schema` The schema attributes | The structured data attributes of the article in single posts and pages, such as `itemscope="itemscope" itemtype="http://schema.org/CreativeWork"`. Not applied to post types for which microdata is disabled in the theme settings. |
+| `waterfall_blog_scheme_post_types` | `$types` An array of post type names | **Deprecated since 4.0.0.** Use `waterfall_blog_schema_post_types` instead. Still applied after the new filter, but gives a deprecation notice. |
+| `waterfall_main_schema` | `$schema` The schema url | Formerly the type of the `<main>` element, such as `http://schema.org/WebPageElement` or `https://schema.org/SearchResultsPage`. If the url ends with a type of webpage, such as `AboutPage` or `ItemPage`, this is the type of the webpage in the structured data. |
+| `waterfall_singular_schema` | `$schema` The former microdata attributes | Formerly the microdata attributes of the article in single posts and pages, such as `itemscope="itemscope" itemtype="http://schema.org/CreativeWork"`. The type in `itemtype` is the type of the main post in the structured data, such as `Article`. |
+
+Structured data is added as JSON-LD, see the README of Waterfall. To add or change data, use the `Schema` class and the `components_schema_*` filters of [WP Components](https://github.com/makeitworkpress/wp-components#structured-data).
 
 ```php
 // Uses the blog structured data for the news post type as well
