@@ -34,6 +34,11 @@ Each block can be moved, changed or replaced in the site editor, and other block
 ## Styles
 The theme stylesheet is used on the front-end and in the editor. The colors, typography and content widths of Waterfall are defined in its `theme.json`, and can be changed under Styles in the site editor.
 
+The settings of the customizer for colors and typography are replaced by the styles of blocks:
+* **All blocks of a type**, such as all headers, sections or menus: under Styles, Blocks in the site editor. For example the background of the header, the link color of menus or the typography of titles.
+* **A single block**, such as the header in the Header template part or the title section of the Single Posts template: under Styles in the settings of the block. Blocks have text, background and link colors (with gradients), a background image, typography, margin, padding and borders. The header, footer and section blocks also have an overlay, rounded corners and a shadow.
+* **Parts of a block** of Waterfall Reviews and Waterfall Events, such as the rating color, the background of the advantages and disadvantages or the registration button of events: under Styles, Part Styles in the settings of the block.
+
 ## Structured data
 The structured data is the same as for the classic theme: one JSON-LD graph with the website, the organization, the webpage and the main post, completed by the blocks on the page. See the README of Waterfall.
 
